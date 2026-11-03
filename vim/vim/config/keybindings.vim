@@ -96,6 +96,8 @@ function! s:on_lsp_buffer_enabled_keybindings() abort
   nmap <buffer> <leader>rn <plug>(lsp-rename)
   nmap <buffer> [d <plug>(lsp-previous-diagnostic)
   nmap <buffer> ]d <plug>(lsp-next-diagnostic)
+  nmap <buffer> <leader>l :LspToggleVirtualText<CR>
+  nmap <buffer> <leader>lr :LspRestartRuby<CR>
 endfunction
 autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled_keybindings()
 

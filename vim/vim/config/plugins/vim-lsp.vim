@@ -2,6 +2,35 @@
 "-- General settings                                                        --"
 "-----------------------------------------------------------------------------"
 
+" Diagnostics: signs only (I>, E>...) by default; the inline text is opt-in
+" (toggle with <leader>l, see keybindings.vim):
+let g:lsp_diagnostics_virtual_text_enabled = 0
+let g:lsp_diagnostics_signs_enabled = 1
+let g:lsp_diagnostics_virtual_text_delay = 200
+
+function! LspToggleVirtualText() abort
+  if g:lsp_diagnostics_virtual_text_enabled
+    call lsp#internal#diagnostics#virtual_text#_disable()
+    let g:lsp_diagnostics_virtual_text_enabled = 0
+    echo "LSP diagnostics text: off"
+  else
+    let g:lsp_diagnostics_virtual_text_enabled = 1
+    call lsp#internal#diagnostics#virtual_text#_enable()
+    " vim-lsp only draws on new diagnostics or insert-mode events, so nudge
+    " it to render the diagnostics it already has:
+    silent! doautocmd <nomodeline> InsertLeave
+    echo "LSP diagnostics text: on"
+  endif
+endfunction
+command! LspToggleVirtualText call LspToggleVirtualText()
+
+" Restart ruby-lsp so it re-reads .rubocop.yml and drops stale diagnostics:
+function! LspRestartRuby() abort
+  silent! call lsp#stop_server( "ruby-lsp" )
+  " Give the process a moment to exit, then re-open the buffer to restart it:
+  call timer_start( 500, { -> execute( "silent! edit" ) } )
+endfunction
+command! LspRestartRuby call LspRestartRuby()
 
 function! s:on_lsp_buffer_enabled_settings() abort
   setlocal omnifunc=lsp#complete
