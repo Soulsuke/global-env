@@ -500,7 +500,7 @@ hl.window_rule(
     name = "w08-transmission",
     workspace = "8 silent",
     match = {
-      class = "com.transmissionbt.transmission_.*"
+      class = "com.transmissionbt.transmission.*"
     }
   }
 )
