@@ -130,7 +130,7 @@ function prompt_nns_git_data()
     # Otherwise get the repo's data:
     else
       # Fetch data via git porcelain:
-      PORCELAIN="$(git status --porcelain 2>/dev/null)"
+      PORCELAIN="$(git --no-optional-locks status --porcelain 2>/dev/null)"
 
       # And only add it in if the command exited successfully:
       if (( 0 == ? )); then
@@ -160,27 +160,22 @@ function prompt_nns_git_data()
         if [[ "" == "${NNS_GIT_REMOTE}" ]]; then
           PROMPT_GIT+=" %F{blue}no_remotes"
 
-        # Otherwise:
+        # Otherwise check if we have something to push, be it a commit or a
+        # whole branch:
         else
           local shorthand="${NNS_GIT_REMOTE}/${NNS_GIT_BRANCH}"
-
-          # Check for unpushed commits:
           if [[
-            "" != "$(git log ${shorthand}..HEAD 2&> /dev/null)" || 0 != $?
+            0 != "$(git rev-list --count "${shorthand}..HEAD" 2> /dev/null)"
           ]]
           then
             PROMPT_GIT+=" %F{blue}to_push"
-
-          # Otherwise check if we are ahead:
-          elif [[ "" != $(git status | grep "Your branch is ahead of") ]]; then
-            PROMPT_GIT+=" %F{blue}ahead"
           fi
         fi
 
-       # Otherwise, show an indicator we can't show the info (most likely we're
-       # inside the .git folder):
-       else
-         PROMPT_GIT+=" %F{yellow}<.git>"
+      # Otherwise, show an indicator we can't show the info (most likely we're
+      # inside the .git folder):
+      else
+        PROMPT_GIT+=" %F{yellow}<.git>"
       fi
     fi
 
@@ -195,11 +190,9 @@ function prompt_nns_git_data()
 # $1 = padding length.
 function prompt_nns_padding()
 {
-  if [[ "2" == "${1}" ]]; then
-    print -- "${PROMPT_NNS_HYPHEN}${PROMPT_NNS_HYPHEN}"
-  else
-    eval "printf \${(l:${1}::${PROMPT_NNS_HYPHEN}:)}"
-  fi
+  # Nothing to do if we don't have a valid padding amount:
+  (( ${1:-0} > 0 )) || return 0
+  print -rn -- "${(pl:$1::$PROMPT_NNS_HYPHEN:)}"
 }
 
 
@@ -280,7 +273,7 @@ function prompt_nns_compose_top_prompt_line()
 
   # If it's still too long, remove the user:
   if [[ ${PROMPT_INFO_LINE_W} -gt ${PROMPT_INFO_MAX_SIZE} ]]; then
-    PROMPT_INFO_LINE="${PROMPT_INFO_LINE/${USER}:/}"
+    PROMPT_INFO_LINE="${PROMPT_INFO_LINE/${USER}${PROMPT_INFO_SEPARATOR}/}"
     PROMPT_INFO_LINE_W=$(prompt_nns_length_of ${PROMPT_INFO_LINE})
   fi
 
