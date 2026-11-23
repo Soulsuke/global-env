@@ -69,6 +69,8 @@ set scrolloff=10
 let fortran_free_source = 1
 set suffixes=.bak,~,.swp,.o,.info,.aux,.log,.dvi,.bbl,.blg,.brf,.cb,.ind,.idx,.ilg,.inx,.out,.toc
 syntax on
+set modeline
+set modelines=5
 
 " Grep command
 set grepprg=grep\ -nH\ $*
