@@ -32,6 +32,33 @@ function! LspRestartRuby() abort
 endfunction
 command! LspRestartRuby call LspRestartRuby()
 
+" Text sync workaround.
+" Since March 2026 (vim-lsp #1653/#1657) vim-lsp tracks edits with
+" listener_add(), and whenever more than one change piles up between two syncs
+" (read: any typing) it sends the whole buffer as a range-less change. That's
+" allowed by the LSP spec, but ruby-lsp (0.26.x) assumes every change has a
+" range and raises on didChange, so it never sees the edit: stale diagnostics,
+" dead completion, and so on until the server gets restarted.
+" Turning the listener off makes vim-lsp fall back to diffing the buffer, which
+" always produces ranged changes.
+" Remove once either side is fixed upstream.
+function! s:disable_lsp_listener() abort
+  " Load the real thing first, so autoload won't clobber the overrides later:
+  runtime autoload/lsp/internal/listener.vim
+
+  function! lsp#internal#listener#is_enabled() abort
+    return 0
+  endfunction
+
+  function! lsp#internal#listener#start( buf ) abort
+  endfunction
+endfunction
+
+augroup lsp_listener_workaround
+  au!
+  autocmd User lsp_setup call s:disable_lsp_listener()
+augroup END
+
 function! s:on_lsp_buffer_enabled_settings() abort
   setlocal omnifunc=lsp#complete
   setlocal signcolumn=yes

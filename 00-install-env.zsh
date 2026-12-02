@@ -61,7 +61,11 @@ local DECK=1
 if [[ 0 != ${UID} ]]; then
   cd ${_GLOBAL_ENV_PATH_}
   git submodule update --init --recursive
-  git submodule update --remote --merge
+
+  # And only update submodules if the right flag has been given:
+  if [[ ${1} == "--update" ]]; then
+    git submodule update --remote --merge
+  fi
 fi
 
 # System-wide config, only if run as root (skip on Steam Deck):
