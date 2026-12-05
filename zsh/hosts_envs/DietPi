@@ -2,14 +2,14 @@
 ## Host zsh aliases for: DietPi                                              ##
 ###############################################################################
 
-# Add in this bin folder to the path:
-export PATH="/mnt/dietpi_userdata/7shi/bin:${PATH}"
-
-# Add in dietpi's path:
-export PATH="/boot/dietpi:${PATH}"
+# Add some extra paths:
+export PATH="/mnt/dietpi_userdata/7shi/bin:/boot/dietpi:${PATH}"
 
 # And recreate some aliases:
 alias cpu="/boot/dietpi/dietpi-cpuinfo"
+
+# Get the hdd's power state:
+alias hdd-state="sudo hdparm -C /dev/sda"
 
 # Finally, print out a similar header:
 dietpi-login
