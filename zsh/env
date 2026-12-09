@@ -61,10 +61,6 @@ setopt inc_append_history
 export HISTSIZE=2000
 HISTFILE="${HOME}/.zhistory"
 SAVEHIST=${HISTSIZE}
-# Ignore bg, fg, etc:
-export HISTIGNORE="[   ]*:&:bg:fg"
-# Use !-1..n to call previews events:
-export CSH_JUNKIE_HISTORY=1
 
 
 

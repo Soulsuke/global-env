@@ -116,7 +116,7 @@ for i in *; do
     # Cherrytree needs to have its config copied:
     cherrytree)
       mkdir -p "${HOME}/.config/cherrytree"
-      rm -fr "${HOME}/.config/cherrytree/config.cfg*" &> /dev/null
+      rm -fr "${HOME}/.config/cherrytree/config.cfg"* &> /dev/null
       cp cherrytree/config.cfg "${HOME}/.config/cherrytree/"
       env_link cherrytree/styles "${HOME}/.config/cherrytree/styles"
     ;;
@@ -197,10 +197,10 @@ env_link common_startup_applications.desktop \
 # Copy template config over if needed:
 cd ${_GLOBAL_ENV_PATH_}/templates/config
 for i in $(find . -type f); do
-  F="${HOME}/.config/7shi/$(dirname ${i})"
-  mkdir -p "${F}"
-  if [[ ! -f "${F}/${i}" ]]; then
-    cp ${i} "${F}/$(basename ${i})"
+  F="${HOME}/.config/7shi/${i}"
+  mkdir -p "${F:h}"
+  if [[ ! -f "${F}" ]]; then
+    cp ${i} "${F}"
   fi
 done
 

@@ -3,23 +3,18 @@
 ###############################################################################
 
 # Help reference:
-function help()
-{
-  local NAME="$(basename "${1}")"
-  print "Usage:" \
-    "\n--> ${NAME} [archive]        : extracts [archive] in the current " \
-      "folder." \
-    "\n--> ${NAME} [archive] [path] : extracts [archive] in [path]," \
-      "creating the various directories in [path] if they don't exist." \
-    "\n--> ${NAME} -s [archive]     : shows contents of [archive] without" \
-      "extracting it."
-}
+local HELP="Usage:\n"
+HELP+="--> ${0} [archive]        : extracts [archive] in the current folder.\n"
+HELP+="--> ${0} [archive] [path] : extracts [archive] in [path], creating the "
+HELP+="various directories in [path] if they don't exist.\n"
+HELP+="--> ${0} -s [archive]     : shows contents of [archive] without "
+HELP+="extracting it."
 
 # Help check:
-[[ ${1} = "-h" ]] || [[ ${1} = "--help" ]] && help "${0}" && return 0
+[[ ${1} = "-h" ]] || [[ ${1} = "--help" ]] && print ${HELP} && return 0
 
 # Arguments check:
-[[ $# != 1 ]] && ([[ $# != 2 ]] ) && help "${0}" && return 1
+[[ $# != 1 ]] && ([[ $# != 2 ]] ) && print ${HELP} && return 1
 
 # Valorize these:
 local ARCHIVE
@@ -127,12 +122,7 @@ else
     ;;
 
     *.xz)
-      mv "${ARCHIVE}" "${ARCHIVE}.or"
-      cp "${ARCHIVE}.or" "${EXT_PATH}/$(basename "${ARCHIVE}")"
-      cd ${EXT_PATH}
-      xz -d "${ARCHIVE}"
-      cd -
-      mv "${ARCHIVE}.or" "${ARCHIVE}"
+      xz -dc "${ARCHIVE}" > "${EXT_PATH}/${ARCHIVE:t:r}"
     ;;
 
     *.zip)
