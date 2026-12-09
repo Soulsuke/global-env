@@ -118,6 +118,7 @@ hl.on(
 
     -- Hyprland family stuff:
     hl.exec_cmd( "systemctl --user start hyprpolkitagent.service" )
+    hl.exec_cmd( os.getenv( "HOME" ) .. "/.scripts/7shi/hyprpaper.zsh" )
     hl.exec_cmd( "hypridle" )
     hl.exec_cmd( "hyprsunset" )
     hl.exec_cmd( "nerdshade -latitude 44.4 -longitude 8.94 -loop" )

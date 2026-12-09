@@ -52,7 +52,6 @@ case ${XDG_SESSION_DESKTOP:l} in
 
   hyprland)
     ${HOME}/.scripts/7shi/waybar.zsh &
-    ${HOME}/.scripts/7shi/wallpaper.zsh &
     ${HOME}/.scripts/7shi/dunst.zsh &
     blueman-applet &
     nm-applet &

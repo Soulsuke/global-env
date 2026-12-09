@@ -99,6 +99,7 @@ hyprland-qt-support
 hyprland-qtutils
 hyprlang
 hyprlock
+hyprpaper
 hyprpicker
 hyprpolkitagent
 hyprsunset
