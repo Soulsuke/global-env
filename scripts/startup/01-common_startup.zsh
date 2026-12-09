@@ -3,19 +3,13 @@
 case ${HOST} in
   chunchunmaru)
     # Workspace 1:
-    cherrytree /home/nanashi/.config/cherrytree/nanashi.ctx &
+    cherrytree &
     vivaldi-stable &
     evolution &
     # Workspace 2:
     whatly &
     Telegram &
-    if [[ ${XDG_SESSION_TYPE:l} == "wayland" ]]; then
-      discord \
-        --enable-features=UseOzonePlatform \
-        --ozone-platform=wayland
-    else
-      discord &
-    fi
+    discord &
   ;;
 
   unmei)
@@ -24,7 +18,7 @@ case ${HOST} in
     vivaldi-stable &
     claws-mail &
     # Workspace 2:
-    whatsapp-for-linux &
+    whatly &
     Telegram &
     # Workspace 10:
     steam &
